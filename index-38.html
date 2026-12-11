@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1c">
+<title>GRAMMAR QUEST — The Kingdom of English</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--bg:#100b1c;--panel:#1c1530;--panel2:#261b3c;--purple:#a879ff;--violet:#7046bd;--gold:#ffd36b;--red:#ff596b;--mint:#78e6c3;--text:#f7efff;--muted:#c3b5d8;--line:#604b7e;--shadow:0 10px 0 #090611,0 15px 30px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#39245d 0%,transparent 42%),linear-gradient(180deg,#100b1c,#151025 60%,#0d0a16);color:var(--text);font-family:Nunito,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(#a879ff22 1px,transparent 1px),linear-gradient(90deg,#a879ff22 1px,transparent 1px);background-size:32px 32px;z-index:-1}
+button{font:inherit;cursor:pointer}.pixel{font-family:"Press Start 2P",monospace;line-height:1.6}.topbar{position:sticky;top:0;z-index:20;background:#100b1ceF;border-bottom:3px solid #4c3769;backdrop-filter:blur(12px);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:10px "Press Start 2P";color:var(--gold);letter-spacing:.5px}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:var(--muted);text-decoration:none;font-weight:900;font-size:.83rem;padding:7px 10px;border:1px solid transparent;border-radius:7px}.nav a:hover{color:white;border-color:var(--purple);background:#a879ff18}
+.wrap{width:min(1120px,92%);margin:auto}.hero{min-height:600px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;padding:70px 0 55px}.eyebrow{color:var(--mint);font-weight:900;letter-spacing:3px;text-transform:uppercase;font-size:.75rem}.hero h1{font:clamp(25px,4vw,48px)/1.55 "Press Start 2P";color:var(--gold);text-shadow:4px 4px #5a347d,7px 7px #090611;margin:18px 0}.hero p{color:var(--muted);font-size:1.1rem;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-bottom:5px solid #4a2d80;background:linear-gradient(135deg,#b58aff,#754ac0);color:white;padding:13px 18px;border-radius:8px;font-weight:900;box-shadow:0 5px 18px #8b5be955;transition:.2s}.btn:hover{transform:translateY(-4px);filter:brightness(1.15)}.btn.gold{background:linear-gradient(135deg,#ffe69b,#d99a35);border-color:#8a5a1d;color:#2b1930}.btn.ghost{background:#241a35;border:2px solid var(--line);border-bottom-width:5px}
+.scene{position:relative;min-height:350px;display:grid;place-items:center}.moon{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1bd,#c18aff 55%,#6b3d9d);box-shadow:0 0 55px #b77cff88,0 0 120px #7a4bb455}.castle{position:relative;font-size:clamp(100px,18vw,190px);filter:drop-shadow(0 12px 0 #080510);animation:float 4s ease-in-out infinite}.wizard{position:absolute;font-size:76px;right:5%;bottom:15%;animation:float 3s ease-in-out infinite reverse}.spark{position:absolute;color:var(--gold);font-size:25px;animation:twinkle 2s infinite}.s1{top:12%;left:15%}.s2{right:15%;top:20%;animation-delay:.8s}.s3{left:25%;bottom:15%;animation-delay:1.2s}@keyframes float{50%{transform:translateY(-14px)}}@keyframes twinkle{50%{opacity:.25;transform:scale(.65)}}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 55px}.stat{background:#211832;border:2px solid var(--line);border-bottom:5px solid #38234f;padding:17px;border-radius:10px;text-align:center}.stat strong{display:block;color:var(--gold);font:15px "Press Start 2P";margin-bottom:9px}.stat span{font-size:.82rem;color:var(--muted);font-weight:800}
+section{padding:55px 0;scroll-margin-top:80px}.section-head{margin-bottom:25px}.section-head .tag{font:9px "Press Start 2P";color:var(--mint)}h2{font:clamp(17px,2.5vw,25px)/1.6 "Press Start 2P";color:var(--gold);margin:10px 0}h3{color:#e7d4ff;margin:0 0 9px}.lead{color:var(--muted);max-width:760px}.panel{background:linear-gradient(145deg,#241a38,#191327);border:3px solid #604b7e;border-bottom:7px solid #39264f;border-radius:12px;padding:22px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.lesson{position:relative;overflow:hidden;transition:.22s}.lesson:hover{transform:translateY(-6px);border-color:var(--purple);box-shadow:0 0 24px #9d6cff33}.lesson .icon{font-size:35px;margin-bottom:8px}.lesson p,.panel p{color:var(--muted);margin:7px 0}.pill{display:inline-block;background:#55377a;color:#e9d8ff;border:1px solid #9471bd;border-radius:30px;padding:3px 9px;font-size:.72rem;font-weight:900;margin:4px 3px 0 0}
+.table-wrap{overflow-x:auto;border-radius:10px;border:2px solid var(--line);margin:15px 0}.grammar-table{width:100%;border-collapse:collapse;min-width:560px;background:#1a1428}.grammar-table th{background:#3a2854;color:var(--gold);text-align:left}.grammar-table th,.grammar-table td{padding:12px 14px;border-bottom:1px solid #49365e}.grammar-table td{color:#e8def3}.grammar-table tr:last-child td{border:0}.example{color:var(--mint);font-weight:900}.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}.tree-node{background:#211832;border:2px solid #75569b;border-radius:10px;padding:16px;text-align:center;position:relative}.tree-node b{color:var(--gold);display:block;margin-bottom:6px}.tree-node small{color:var(--muted)}.tree-node:hover{box-shadow:0 0 20px #a879ff66;transform:scale(1.02)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{background:#211832;color:var(--muted);border:2px solid #57416f;border-radius:8px;padding:9px 13px;font-weight:900}.tab.active{background:#7046bd;color:white;border-color:#c7a5ff;box-shadow:0 0 16px #a879ff55}.tab-content{display:none}.tab-content.active{display:block;animation:appear .3s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.flip-card{height:185px;perspective:900px;cursor:pointer}.flip-inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s}.flip-card.flipped .flip-inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid #9874c2;border-bottom:6px solid #543a78;border-radius:10px;background:linear-gradient(145deg,#3a2755,#21172f);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:13px}.face.front strong{font:12px "Press Start 2P";color:var(--gold)}.face.front span{font-size:2rem;margin-bottom:10px}.face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#633e8b,#302044)}.face.back p{color:#fff;font-weight:800;font-size:.9rem}
+.callout{border-left:5px solid var(--gold);background:#2b203c;padding:14px 17px;border-radius:0 9px 9px 0;color:#e9def7;margin:15px 0}.quiz-question{font-weight:900;font-size:1.1rem;color:#fff}.answers{display:grid;gap:9px;margin:14px 0}.answer{padding:11px 13px;text-align:left;background:#211832;color:#eee;border:2px solid #57416f;border-radius:8px;font-weight:800}.answer:hover{border-color:var(--purple);background:#35234f}.answer.correct{border-color:var(--mint);background:#16463f}.answer.wrong{border-color:var(--red);background:#512333}.feedback{min-height:28px;font-weight:900;color:var(--mint)}.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.progress{height:10px;background:#100b1c;border-radius:20px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#8d5be0,#ffd36b);width:0;transition:.3s}
+.dialog{background:#171123;border:4px solid #c3a0ff;border-radius:10px;padding:22px;box-shadow:0 0 0 5px #39264f,0 12px 25px #0008;max-width:760px;margin:auto}.dialog-top{display:flex;justify-content:space-between;color:var(--gold);font:9px "Press Start 2P";gap:10px}.dialog p{font-size:1.08rem;color:#eee}.slide-controls{display:flex;justify-content:space-between;margin-top:18px;gap:10px}.slide-count{color:var(--mint);font-weight:900}
+footer{text-align:center;padding:35px 15px 55px;color:#9989ae;border-top:2px solid #38264c;font-size:.85rem}.to-top{position:fixed;right:18px;bottom:18px;border-radius:50%;width:48px;height:48px;background:#7046bd;color:white;border:2px solid #c6a4ff;font-size:22px;box-shadow:0 0 20px #9e6cff66;z-index:10}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding-top:45px}.hero p{margin:auto}.actions{justify-content:center}.scene{min-height:270px}.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.tree{grid-template-columns:repeat(2,1fr)}.nav{display:none}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:11px}}
+@media(max-width:480px){.grid,.tree{grid-template-columns:1fr}.hero h1{font-size:23px}.cards{gap:9px}.flip-card{height:175px}.panel{padding:16px}.brand{font-size:8px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">✦ GRAMMAR QUEST</div><nav class="nav"><a href="#map">Skill Tree</a><a href="#lessons">Lessons</a><a href="#cards">Magic Cards</a><a href="#quiz">Challenge</a></nav></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+ <div><div class="eyebrow">✧ Welcome, brave learner ✧</div><h1>THE KINGDOM<br>OF ENGLISH</h1><p>Enter a fantasy world where grammar is your magic. Learn the rules, collect knowledge, and master the language one quest at a time.</p><div class="actions"><a class="btn gold" href="#lessons" style="text-decoration:none">START YOUR QUEST →</a><a class="btn ghost" href="#map" style="text-decoration:none">VIEW SKILL TREE</a></div></div>
+ <div class="scene" aria-label="Fantasy castle, wizard and magical moon"><div class="moon"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="castle">🏰</div><div class="wizard">🧙</div></div>
+</section>
+<div class="stats"><div class="stat"><strong>06</strong><span>CORE GRAMMAR REALMS</span></div><div class="stat"><strong>24+</strong><span>EXAMPLES TO DISCOVER</span></div><div class="stat"><strong>XP</strong><span>KNOWLEDGE IS POWER</span></div></div>
+
+<section id="map" class="reveal"><div class="section-head"><div class="tag">WORLD MAP / LEARNING PATH</div><h2>THE GRAMMAR SKILL TREE</h2><p class="lead">Every language skill connects to another. Choose a realm to explore its core ideas.</p></div>
+<div class="tree">
+ <a class="tree-node" href="#nouns" style="text-decoration:none"><b>📘 NOUNS</b><small>People, places, things and ideas</small></a>
+ <a class="tree-node" href="#verbs" style="text-decoration:none"><b>⚔️ VERBS</b><small>Actions, states and tense</small></a>
+ <a class="tree-node" href="#adjectives" style="text-decoration:none"><b>💎 ADJECTIVES</b><small>Describe nouns and pronouns</small></a>
+ <a class="tree-node" href="#sentences" style="text-decoration:none"><b>🏹 SENTENCES</b><small>Build clear messages</small></a>
+ <a class="tree-node" href="#tenses" style="text-decoration:none"><b>⏳ TENSES</b><small>Place actions in time</small></a>
+ <a class="tree-node" href="#prepositions" style="text-decoration:none"><b>🗝️ PREPOSITIONS</b><small>Show time, place and direction</small></a>
+</div></section>
+
+<section id="lessons" class="reveal"><div class="section-head"><div class="tag">THE LIBRARY / KNOWLEDGE CODEX</div><h2>CHOOSE YOUR LESSON</h2><p class="lead">Study each topic, review its examples, and use the quick-reference tables to remember the rules.</p></div>
+<div class="tabs" role="tablist"><button class="tab active" data-tab="basics">Grammar Basics</button><button class="tab" data-tab="tenses-tab">Verb Tenses</button><button class="tab" data-tab="sentences-tab">Sentence Building</button><button class="tab" data-tab="extras-tab">More Grammar</button></div>
+<div class="tab-content active" id="basics">
+ <div class="grid">
+  <article class="panel lesson" id="nouns"><div class="icon">📘</div><h3>1. Nouns</h3><p>A noun names a person, place, thing, or idea.</p><p><b>Types:</b> common (teacher), proper (London), concrete (apple), abstract (happiness), countable (book/books), and uncountable (water).</p><p class="example">Examples: The student reads a book. / Honesty matters.</p></article>
+  <article class="panel lesson"><div class="icon">🛡️</div><h3>2. Pronouns</h3><p>A pronoun replaces a noun to avoid repetition.</p><p><b>Personal:</b> I, you, he, she, it, we, they. <b>Possessive:</b> mine, yours, his, hers, ours, theirs. <b>Reflexive:</b> myself, yourself, herself.</p><p class="example">Maya is kind. She helps us.</p></article>
+  <article class="panel lesson" id="verbs"><div class="icon">⚔️</div><h3>3. Verbs</h3><p>A verb expresses an action or a state of being.</p><p><b>Action:</b> run, write, think. <b>Linking:</b> be, seem, become. <b>Helping:</b> have, do, will, can.</p><p class="example">They play football. / He is happy.</p></article>
+  <article class="panel lesson" id="adjectives"><div class="icon">💎</div><h3>4. Adjectives</h3><p>An adjective describes a noun or pronoun. It can tell us what kind, which one, or how many.</p><p><b>Examples:</b> beautiful, small, blue, three, interesting.</p><p class="example">The clever wizard has a blue cloak.</p></article>
+  <article class="panel lesson"><div class="icon">✨</div><h3>5. Adverbs</h3><p>An adverb modifies a verb, adjective, or another adverb. It often tells how, when, where, or how often.</p><p><b>Examples:</b> slowly, very, yesterday, outside, always.</p><p class="example">The knight walked slowly.</p></article>
+  <article class="panel lesson"><div class="icon">🔗</div><h3>6. Conjunctions</h3><p>Conjunctions connect words, phrases, or clauses.</p><p><b>Coordinating:</b> for, and, nor, but, or, yet, so (FANBOYS). <b>Subordinating:</b> because, although, when, if.</p><p class="example">I studied, so I passed.</p></article>
+ </div>
+</div>
+<div class="tab-content" id="tenses-tab">
+ <div class="panel"><h3>⏳ Verb Tenses: The Timeline Spell</h3><p>Verb tenses show when an action happens. The three main time frames are present, past, and future. Each can describe simple, continuous, perfect, and perfect continuous actions.</p>
+ <div class="table-wrap"><table class="grammar-table"><thead><tr><th>Tense</th><th>Basic Form</th><th>Example</th><th>Typical Use</th></tr></thead><tbody>
+ <tr><td>Present Simple</td><td>V1 / V1+s</td><td class="example">She studies every day.</td><td>Habits and facts</td></tr>
+ <tr><td>Present Continuous</td><td>am/is/are + V-ing</td><td class="example">She is studying now.</td><td>Actions happening now</td></tr>
+ <tr><td>Present Perfect</td><td>has/have + V3</td><td class="example">She has studied English.</td><td>Past action connected to now</td></tr>
+ <tr><td>Present Perfect Continuous</td><td>has/have been + V-ing</td><td class="example">She has been studying for two hours.</td><td>Duration continuing to now</td></tr>
+ <tr><td>Past Simple</td><td>V2</td><td class="example">She studied yesterday.</td><td>Completed past action</td></tr>
+ <tr><td>Past Continuous</td><td>was/were + V-ing</td><td class="example">She was studying at 8 p.m.</td><td>Ongoing past action</td></tr>
+ <tr><td>Past Perfect</td><td>had + V3</td><td class="example">She had studied before the test.</td><td>Earlier of two past actions</td></tr>
+ <tr><td>Past Perfect Continuous</td><td>had been + V-ing</td><td class="example">She had been studying for hours.</td><td>Duration before a past point</td></tr>
+ <tr><td>Future Simple</td><td>will + V1</td><td class="example">She will study tomorrow.</td><td>Prediction or decision</td></tr>
+ <tr><td>Future Continuous</td><td>will be + V-ing</td><td class="example">She will be studying at 8 p.m.</td><td>Ongoing future action</td></tr>
+ <tr><td>Future Perfect</td><td>will have + V3</td><td class="example">She will have studied by noon.</td><td>Completed before a future point</td></tr>
+ <tr><td>Future Perfect Continuous</td><td>will have been + V-ing</td><td class="example">She will have been studying for two hours by noon.</td><td>Duration up to a future point</td></tr>
+ </tbody></table></div>
+ <div class="callout"><b>Remember:</b> V1 = base form (go), V2 = past form (went), V3 = past participle (gone). Regular verbs usually add -ed; irregular verbs change in different ways.</div>
+ </div>
+</div>
+<div class="tab-content" id="sentences-tab">
+ <div class="grid">
+  <div class="panel"><div class="icon">🏹</div><h3>Sentence Structure</h3><p>A complete sentence usually contains a subject and a predicate. The subject tells who or what the sentence is about; the predicate tells something about the subject.</p><p class="example">The dragon (subject) guards the treasure (predicate).</p></div>
+  <div class="panel"><div class="icon">🧱</div><h3>Four Sentence Types</h3><p><b>Declarative:</b> makes a statement. <i>The gate is open.</i></p><p><b>Interrogative:</b> asks a question. <i>Is the gate open?</i></p><p><b>Imperative:</b> gives a command/request. <i>Open the gate.</i></p><p><b>Exclamatory:</b> shows strong feeling. <i>What a huge dragon!</i></p></div>
+  <div class="panel"><div class="icon">🧩</div><h3>Clauses</h3><p>An independent clause expresses a complete thought. A dependent clause cannot stand alone.</p><p class="example">I stayed inside (independent) because it rained (dependent).</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Sentence Patterns</h3><div class="table-wrap"><table class="grammar-table"><tr><th>Pattern</th><th>Structure</th><th>Example</th></tr><tr><td>SV</td><td>Subject + Verb</td><td class="example">Birds fly.</td></tr><tr><td>SVO</td><td>Subject + Verb + Object</td><td class="example">Mira reads books.</td></tr><tr><td>SVC</td><td>Subject + Verb + Complement</td><td class="example">The soup smells delicious.</td></tr><tr><td>SVOO</td><td>Subject + Verb + Indirect Object + Direct Object</td><td class="example">He gave me a key.</td></tr></table></div></div>
+</div>
+<div class="tab-content" id="extras-tab">
+ <div class="grid">
+  <div class="panel" id="prepositions"><div class="icon">🗝️</div><h3>Prepositions</h3><p>Prepositions show relationships of place, time, direction, or other connections.</p><p><b>Place:</b> in, on, under, between, behind.</p><p><b>Time:</b> at, on, in, before, after.</p><p><b>Direction:</b> to, into, across, through.</p><p class="example">The key is under the book. / We meet at noon.</p></div>
+  <div class="panel"><div class="icon">👑</div><h3>Articles</h3><p><b>A</b> and <b>an</b> are indefinite articles for non-specific singular countable nouns. Use <i>a</i> before a consonant sound and <i>an</i> before a vowel sound. <b>The</b> is the definite article for something specific or known.</p><p class="example">a dragon, an apple, the castle</p></div>
+  <div class="panel"><div class="icon">🧪</div><h3>Modal Verbs</h3><p>Modals express ability, possibility, permission, advice, or obligation. They are followed by the base form of a verb.</p><p><b>can</b> (ability), <b>might</b> (possibility), <b>may</b> (permission/possibility), <b>should</b> (advice), <b>must</b> (strong obligation).</p><p class="example">You should practise. / She can swim.</p></div>
+  <div class="panel"><div class="icon">🪞</div><h3>Active & Passive Voice</h3><p>In active voice, the subject performs the action. In passive voice, the subject receives the action. Passive form: be + past participle (V3).</p><p class="example">Active: The wizard opens the door.<br>Passive: The door is opened by the wizard.</p></div>
+  <div class="panel"><div class="icon">📏</div><h3>Comparatives & Superlatives</h3><p>Comparatives compare two things; superlatives compare three or more within a group.</p><p><b>Short adjectives:</b> tall, taller, tallest. <b>Long adjectives:</b> beautiful, more beautiful, most beautiful. Some forms are irregular: good, better, best.</p><p class="example">This tower is taller than that one.</p></div>
+  <div class="panel"><div class="icon">🧭</div><h3>Subject–Verb Agreement</h3><p>The verb must agree with its subject in number and person. A singular third-person subject in the present simple usually takes -s or -es.</p><p class="example">She works. / They work. / The list of items is long.</p></div>
+ </div>
+</div>
+</section>
+
+<section id="cards" class="reveal"><div class="section-head"><div class="tag">MAGIC INVENTORY / TAP TO REVEAL</div><h2>VOCABULARY SPELL CARDS</h2><p class="lead">Tap a card to reveal its meaning and example. Tap again to return to the front.</p></div>
+<div class="cards">
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>📜</span><strong>NOUN</strong><small>Tap to reveal</small></div><div class="face back"><h3>Noun</h3><p>Names a person, place, thing, or idea.<br><b>Example:</b> castle</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>⚔️</span><strong>VERB</strong><small>Tap to reveal</small></div><div class="face back"><h3>Verb</h3><p>Shows an action or state.<br><b>Example:</b> explore</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>💎</span><strong>ADJECTIVE</strong><small>Tap to reveal</small></div><div class="face back"><h3>Adjective</h3><p>Describes a noun or pronoun.<br><b>Example:</b> magical</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>✨</span><strong>ADVERB</strong><small>Tap to reveal</small></div><div class="face back"><h3>Adverb</h3><p>Modifies a verb, adjective, or adverb.<br><b>Example:</b> carefully</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>🛡️</span><strong>PRONOUN</strong><small>Tap to reveal</small></div><div class="face back"><h3>Pronoun</h3><p>Replaces a noun.<br><b>Example:</b> they</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>🔗</span><strong>CONJUNCTION</strong><small>Tap to reveal</small></div><div class="face back"><h3>Conjunction</h3><p>Connects words or clauses.<br><b>Example:</b> because</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>🗝️</span><strong>PREPOSITION</strong><small>Tap to reveal</small></div><div class="face back"><h3>Preposition</h3><p>Shows a relationship.<br><b>Example:</b> beneath</p></div></div></div>
+ <div class="flip-card"><div class="flip-inner"><div class="face front"><span>👑</span><strong>ARTICLE</strong><small>Tap to reveal</small></div><div class="face back"><h3>Article</h3><p>Introduces a noun.<br><b>Example:</b> a, an, the</p></div></div></div>
+</div></section>
+
+<section id="presentation" class="reveal"><div class="section-head"><div class="tag">STORY MODE / LESSON DIALOGUE</div><h2>THE GRAMMAR STORYBOOK</h2><p class="lead">Move through the key ideas as if an NPC guide is teaching you on your adventure.</p></div>
+<div class="dialog"><div class="dialog-top"><span>🧙 THE OLD GRAMMAR WIZARD</span><span>QUEST LOG</span></div><p id="slideText">Welcome, traveller! Grammar is the system of rules that helps us arrange words into meaningful sentences. It makes our messages clear and understandable.</p><div class="slide-controls"><button class="btn ghost" id="prevSlide">← Previous</button><span class="slide-count" id="slideCount">1 / 5</span><button class="btn gold" id="nextSlide">Next →</button></div></div></section>
+
+<section id="quiz" class="reveal"><div class="section-head"><div class="tag">FINAL DUNGEON / KNOWLEDGE TRIAL</div><h2>THE GRAMMAR CHALLENGE</h2><p class="lead">Answer all questions to earn your XP. Choose one answer for each question.</p></div>
+<div class="panel">
+ <div class="quiz-footer"><b id="questionNumber">QUESTION 1 / 8</b><span class="pill">REWARD: +10 XP EACH</span></div><div class="progress"><span id="progressBar"></span></div>
+ <div class="quiz-question" id="questionText">Which word is a noun in this sentence: “The dragon guards the treasure”?</div>
+ <div class="answers" id="answerList"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="quiz-footer"><span id="scoreText">XP: 0</span><button class="btn gold" id="nextQuestion" disabled>Next Question →</button></div>
+</div></section>
+
+<section class="reveal"><div class="panel" style="text-align:center"><div style="font-size:48px">🐉</div><div class="tag">YOUR ADVENTURE CONTINUES</div><h2>KEEP PRACTISING, HERO!</h2><p>Grammar mastery grows through reading, writing, listening, and speaking. Return to the lessons, review your magic cards, and try the challenge again.</p><a class="btn gold" href="#home" style="display:inline-block;text-decoration:none;margin-top:10px">RETURN TO THE CASTLE ↑</a></div></section>
+</div>
+</main>
+<footer><div class="pixel" style="color:var(--gold);font-size:9px">✦ GRAMMAR QUEST ✦</div><p>Made for curious minds and brave learners. One rule at a time.</p></footer>
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+// Lesson tabs
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.tab).classList.add('active');
+}));
+// Flip cards
+document.querySelectorAll('.flip-card').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('flipped')));
+// Story slides
+const slides=[
+"Welcome, traveller! Grammar is the system of rules that helps us arrange words into meaningful sentences. It makes our messages clear and understandable.",
+"Every sentence has a job. Nouns name people, places, things, and ideas. Pronouns replace nouns. Verbs show actions or states. These parts work together to carry meaning.",
+"Adjectives add details to nouns, while adverbs add details to verbs, adjectives, or other adverbs. Conjunctions connect ideas, and prepositions show relationships such as place and time.",
+"Tense helps readers understand when something happens. Present relates to now or habits, past relates to an earlier time, and future relates to what is expected or planned later.",
+"Your final spell is practice! Read examples, notice grammar in real texts, write your own sentences, and check that your subject and verb agree. You are ready for the challenge!"
+];let slide=0;const slideText=document.getElementById('slideText'),slideCount=document.getElementById('slideCount');
+function showSlide(){slideText.textContent=slides[slide];slideCount.textContent=(slide+1)+' / '+slides.length;document.getElementById('prevSlide').disabled=slide===0;document.getElementById('nextSlide').textContent=slide===slides.length-1?'Restart ↻':'Next →'}
+document.getElementById('prevSlide').onclick=()=>{slide=Math.max(0,slide-1);showSlide()};
+document.getElementById('nextSlide').onclick=()=>{slide=slide===slides.length-1?0:slide+1;showSlide()};showSlide();
+// Quiz
+const quiz=[
+{q:'Which word is a noun in this sentence: “The dragon guards the treasure”?',a:['guards','the','dragon','quickly'],c:2,e:'“Dragon” names a creature, so it is a noun.'},
+{q:'Choose the correct verb: “She ___ to school every day.”',a:['go','goes','going','gone'],c:1,e:'With “she” in the present simple, use “goes”.'},
+{q:'Which sentence is in the past simple?',a:['I am reading.','I read every night.','I read yesterday.','I will read tomorrow.'],c:2,e:'“Yesterday” signals a completed past action: “read” (pronounced red).'},
+{q:'Which word is an adjective?',a:['beautiful','beautifully','beauty','beautify'],c:0,e:'“Beautiful” describes a noun.'},
+{q:'Choose the correct article: “She found ___ old map.”',a:['a','an','thee','no article'],c:1,e:'“Old” begins with a vowel sound, so use “an”.'},
+{q:'Which conjunction best completes this sentence: “I stayed home ___ it was raining.”',a:['under','because','quickly','beautiful'],c:1,e:'“Because” connects the result with its reason.'},
+{q:'Choose the correct subject–verb agreement.',a:['They is ready.','He walk fast.','The birds sings.','My friend likes music.'],c:3,e:'“My friend” is singular, so the present simple verb takes -s: “likes”.'},
+{q:'What is the passive form of “The knight opens the gate”?',a:['The gate opens the knight.','The gate is opened by the knight.','The knight is opened by the gate.','The gate was open the knight.'],c:1,e:'Present simple passive = am/is/are + past participle (V3).'}
+];
+let qi=0,score=0,answered=false;const qText=document.getElementById('questionText'),aList=document.getElementById('answerList'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextQuestion');
+function renderQuestion(){answered=false;const item=quiz[qi];document.getElementById('questionNumber').textContent=`QUESTION ${qi+1} / ${quiz.length}`;qText.textContent=item.q;aList.innerHTML='';feedback.textContent='';nextBtn.disabled=true;nextBtn.textContent=qi===quiz.length-1?'See Results →':'Next Question →';document.getElementById('progressBar').style.width=(qi/quiz.length*100)+'%';item.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.onclick=()=>choose(i,b);aList.appendChild(b)});}
+function choose(i,button){if(answered)return;answered=true;const item=quiz[qi];[...aList.children].forEach((b,j)=>{b.disabled=true;if(j===item.c)b.classList.add('correct')});if(i===item.c){score+=10;feedback.textContent='✦ Correct! '+item.e}else{button.classList.add('wrong');feedback.textContent='Not quite. '+item.e}document.getElementById('scoreText').textContent='XP: '+score;nextBtn.disabled=false;document.getElementById('progressBar').style.width=((qi+1)/quiz.length*100)+'%';}
+nextBtn.onclick=()=>{if(!answered)return;if(qi<quiz.length-1){qi++;renderQuestion()}else{qText.textContent='Quest complete! You earned '+score+' / '+(quiz.length*10)+' XP.';aList.innerHTML='<div class="callout">'+(score>=70?'🏆 Excellent work, Grammar Guardian!':score>=40?'✨ Good effort! Review the lessons and try again.':'📚 Every master starts as a beginner. Study the codex and try once more!')+'</div>';feedback.textContent='Your grammar adventure is only beginning.';nextBtn.textContent='Play Again ↻';nextBtn.onclick=()=>{qi=0;score=0;document.getElementById('scoreText').textContent='XP: 0';nextBtn.onclick=advance;renderQuestion()};}};
+function advance(){if(!answered)return;if(qi<quiz.length-1){qi++;renderQuestion()}else{qText.textContent='Quest complete! You earned '+score+' / '+(quiz.length*10)+' XP.';aList.innerHTML='<div class="callout">🏆 Quest complete! Review your lessons and play again to improve your score.</div>';feedback.textContent='Well played, hero!';nextBtn.textContent='Play Again ↻';nextBtn.onclick=()=>{qi=0;score=0;document.getElementById('scoreText').textContent='XP: 0';nextBtn.onclick=advance;renderQuestion()}}}
+nextBtn.onclick=advance;renderQuestion();
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
